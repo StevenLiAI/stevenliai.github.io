@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>🏛️ GREECE TRAVEL MATRIX PLAN 🏛️</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=no">
+  <style>
+    :root {
+      --primary: #0D5EAF; 
+      --secondary: #003b7e;
+      --accent: #4895ef;
+      --light: #f8fafc;
+      --dark: #0f172a;
+      --bg-main: #f0f4f8;
+      --bg-card: #ffffff;
+      --border-color: #e2e8f0;
+      --text-muted: #64748b;
+      --trans-bg: #eef4fa; 
+    }
+    
+    body.dark-mode {
+      --primary: #38bdf8;
+      --secondary: #0284c7;
+      --accent: #0ea5e9;
+      --light: #1e293b;
+      --dark: #f8fafc;
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --border-color: #334155;
+      --text-muted: #94a3b8;
+      --trans-bg: #1e293b;
+    }
+    
+    body {
+      font-family: '-apple-system', BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 10px;
+      background-color: var(--bg-main);
+      color: var(--dark);
+      transition: background-color 0.3s, color 0.3s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    
+    @media (min-width: 768px) {
+      body { padding: 20px; }
+    }
+    
+    .container {
+      max-width: 1500px;
+      margin: 0 auto;
+      background: var(--bg-card);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      padding: 15px;
+      transition: background-color 0.3s;
+      position: relative; /* 供气泡 tooltip 相对定位 */
+    }
+    @media (min-width: 768px) {
+      .container { padding: 30px; }
+    }
+    
+    .header-zone {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .title-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .greece-flag-css {
+      width: 24px;
+      height: 16px;
+      background: linear-gradient(
+        #0D5EAF 0%, #0D5EAF 11.1%, #fff 11.1%, #fff 22.2%,
+        #0D5EAF 22.2%, #0D5EAF 33.3%, #fff 33.3%, #fff 44.4%,
+        #0D5EAF 44.4%, #0D5EAF 55.5%, #fff 55.5%, #fff 66.6%,
+        #0D5EAF 66.6%, #0D5EAF 77.7%, #fff 77.7%, #fff 88.8%,
+        #0D5EAF 88.8%, #0D5EAF 100%
+      );
+      position: relative;
+      border-radius: 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+    .greece-flag-css::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 10px; height: 8.8px;
+      background: #0D5EAF;
+    }
+    .greece-flag-css::after {
+      content: "";
+      position: absolute;
+      top: 3.4px; left: 0; width: 10px; height: 2px; background: #fff;
+    }
+    .greece-flag-css-cross-v {
+      position: absolute;
+      top: 0; left: 4px; width: 2px; height: 8.8px; background: #fff;
+      z-index: 2;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 1px;
+      font-size: 20px;
+    }
+    @media (min-width: 768px) {
+      h1 { font-size: 32px; }
+    }
+    
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      background: var(--light);
+      padding: 8px 12px;
+      border-radius: 10px;
+      margin-bottom: 25px;
+      align-items: center;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: nowrap;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .filter-badge {
+      padding: 6px 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      user-select: none;
+    }
+    
+    .filter-badge.active-filter {
+      box-shadow: 0 0 0 2px var(--dark);
+      transform: scale(1.03);
+    }
+
+    .filter-delete-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.08);
+      color: inherit;
+      font-size: 9px;
+      margin-left: 2px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    body.dark-mode .filter-delete-btn {
+      background: rgba(255,255,255,0.15);
+    }
+    .filter-delete-btn:hover {
+      background: #ef4444 !important;
+      color: white !important;
+    }
+    
+    button {
+      padding: 8px 14px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      user-select: none;
+    }
+    
+    button:hover {
+      background: var(--secondary);
+    }
+    
+    button.secondary {
+      background: var(--light);
+      color: var(--dark);
+      border: 1px solid var(--border-color);
+    }
+
+    button.undo-btn {
+      background: #22c55e;
+    }
+    button.undo-btn:hover {
+      background: #16a34a;
+    }
+    button.undo-btn:disabled {
+      background: #cbd5e1;
+      color: #94a3b8;
+      cursor: not-allowed;
+    }
+    body.dark-mode button.undo-btn:disabled {
+      background: #334155;
+      color: #64748b;
+    }
+
+    .custom-type-zone, .rate-zone {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--light);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+
+    .custom-type-zone input, .rate-zone input {
+      padding: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--dark);
+      border-radius: 4px;
+      width: 80px;
+    }
+    
+    .gantt-container {
+      display: grid;
+      overflow-x: auto;
+      background: var(--bg-card);
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      margin-bottom: 30px;
+      position: relative; 
+      -webkit-overflow-scrolling: touch;
+      /* 🎯 锁死边缘的关键：禁止水平滚动时的溢出内容晕染，确保最后一列物理封死 */
+      contain: content; 
+    }
+    
+    .gantt-header {
+      display: grid;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: var(--primary);
+      color: white;
+    }
+    
+    .gantt-header-cell {
+      padding: 12px 10px;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.15);
+      font-weight: 500;
+    }
+    
+    .gantt-row {
+      display: grid;
+      border-bottom: 1px solid var(--border-color);
+      background: var(--bg-card);
+      position: relative;
+    }
+    
+    .gantt-row.fixed-transport {
+      background: var(--trans-bg) !important;
+    }
+    .gantt-row.fixed-transport .gantt-row-label {
+      background: var(--trans-bg) !important;
+      color: var(--primary);
+    }
+    
+    .gantt-row-label {
+      padding: 12px 15px;
+      background: var(--light);
+      font-weight: 600;
+      position: sticky;
+      left: 0;
+      z-index: 35;
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+      min-height: 56px;
+      box-sizing: border-box;
+    }
+    
+    .gantt-cell {
+      padding: 8px;
+      border-right: 1px solid var(--border-color);
+      min-height: 56px;
+      box-sizing: border-box;
+      transition: background-color 0.2s;
+      position: relative; 
+    }
+    
+    .gantt-cell.drag-over-active {
+      background: rgba(13, 94, 175, 0.15) !important;
+      box-shadow: inset 0 0 8px rgba(13, 94, 175, 0.25);
+    }
+    
+    .weekend {
+      background: rgba(13, 94, 175, 0.01);
+    }
+    
+    .gantt-item {
+      position: absolute;
+      color: white;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px;
+      user-select: none;
+      cursor: move !important;
+      font-size: 11px;
+      font-weight: 500;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      z-index: 20;
+      box-sizing: border-box;
+      height: 22px; 
+      top: 6px; 
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+      touch-action: none;
+    }
+    
+    .gantt-item * {
+      pointer-events: none !important;
+    }
+    .gantt-item .resize-handle {
+      pointer-events: auto !important;
+    }
+    
+    .gantt-item:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      z-index: 25;
+    }
+    
+    .gantt-item.dimmed {
+      opacity: 0.15 !important;
+      filter: grayscale(0.8) contrast(0.8);
+    }
+    
+    .gantt-item.offset-1 { top: 32px; }
+    .gantt-item.offset-2 { top: 58px; }
+    .gantt-item.offset-3 { top: 84px; }
+    
+    .gantt-item-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      width: 100%;
+    }
+    
+    .resize-handle {
+      position: absolute;
+      top: 0;
+      width: 8px;
+      height: 100%;
+      cursor: ew-resize;
+      z-index: 22;
+    }
+    .resize-handle.left { left: 0; }
+    .resize-handle.right { right: 0; }
+    
+    /* 🎯 升级后的高级现代气泡 Tooltip 样式 */
+    .greece-tooltip {
+      position: absolute;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      pointer-events: none; /* 穿透鼠标 */
+      opacity: 0;
+      transition: opacity 0.15s, transform 0.15s;
+      transform: translateY(10px) scale(0.95);
+      border: 1px solid rgba(226, 232, 240, 0.5);
+      max-width: 280px;
+      box-sizing: border-box;
+      backdrop-filter: blur(5px); /* 毛玻璃 */
+    }
+    body.dark-mode .greece-tooltip {
+      background: rgba(30, 41, 59, 0.95);
+      color: #f8fafc;
+      border-color: rgba(51, 65, 85, 0.5);
+    }
+    .greece-tooltip.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    .tooltip-header {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary);
+    }
+    .tooltip-divider {
+      height: 1px;
+      background: var(--border-color);
+      margin: 8px 0;
+    }
+    .tooltip-field {
+      display: flex;
+      margin-bottom: 4px;
+      align-items: center;
+    }
+    .tooltip-label {
+      color: var(--text-muted);
+      width: 65px;
+      flex-shrink: 0;
+      font-weight: 500;
+    }
+    .tooltip-value {
+      font-weight: 600;
+    }
+
+    .summary-section {
+      margin-top: 40px;
+      background: var(--bg-card);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+      border: 1px solid var(--border-color);
+    }
+    
+    .summary-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+    
+    .summary-day {
+      background: var(--bg-card);
+      border-radius: 8px;
+      padding: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.01);
+      border: 1px solid var(--border-color);
+    }
+    
+    .day-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary);
+      padding-bottom: 6px;
+      border-bottom: 1px dashed var(--border-color);
+      font-size: 14px;
+    }
+    
+    .day-items {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-height: 40px;
+    }
+    
+    .day-item {
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      color: var(--dark);
+    }
+    
+    .day-item-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-right: 6px;
+      flex-shrink: 0;
+    }
+    
+    .day-budget-zone {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-color);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .manual-input {
+      width: 60px;
+      padding: 3px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--dark);
+      border-radius: 4px;
+      font-size: 11px;
+    }
+    
+    .dashboard-footer {
+      margin-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding-top: 25px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .pie-chart-box {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+    .pie-circle {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      background: conic-gradient(#cbd5e1 0% 100%);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      transition: background 0.4s;
+    }
+    .pie-legends {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .legend-color {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+
+    .budget-panel-wrapper {
+      padding: 20px;
+      background: var(--light);
+      border-radius: 12px;
+      display: flex;
+      gap: 40px;
+      border: 1px solid var(--border-color);
+    }
+    .budget-block {
+      text-align: right;
+    }
+    .budget-block label {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 5px;
+    }
+    .budget-block span {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .budget-block span.share {
+      color: #d946ef;
+    }
+    .budget-block small {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    
+    .history-panel {
+      position: fixed;
+      top: 0; right: -400px; width: 380px; height: 100vh;
+      background: var(--bg-card); border-left: 1px solid var(--border-color);
+      box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+      padding: 20px; transition: right 0.3s; z-index: 100;
+      overflow-y: auto; box-sizing: border-box;
+    }
+    .history-panel.active { right: 0; }
+    .history-item { padding: 10px; margin-bottom: 8px; border-radius: 6px; background: var(--light); cursor: pointer; }
+    
+    .modal-backdrop {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.5);
+      display: none; justify-content: center; align-items: center;
+      z-index: 200;
+    }
+    .modal {
+      background: var(--bg-card); padding: 25px; border-radius: 12px;
+      width: 90%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      border: 1px solid var(--border-color);
+    }
+    .modal h3 { margin-top: 0; color: var(--primary); }
+    .form-group { margin-bottom: 15px; }
+    .form-group label { display: block; margin-bottom: 5px; font-weight: 500; font-size: 14px;}
+    .form-group input, .form-group select {
+      width: 100%; padding: 8px; border: 1px solid var(--border-color); 
+      background: var(--bg-card); color: var(--dark); border-radius: 6px; box-sizing: border-box;
+    }
+    .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+  </style>
+
+  <script>
+    !function(t){var e={};function n(o){if(e[o])return e[o].exports;var r=e[o]={i:o,l:!1,exports:{}};return t[o].call(r.exports,r,r.exports,n),r.l=!0,r.exports}n.m=t,n.c=e,n.d=function(t,e,o){n.o(t,e)||Object.defineProperty(t,e,{enumerable:!0,get:o})},n.r=function(t){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(t,Symbol.toStringTag,{value:!0}),Object.defineProperty(t,"__esModule",{value:!0})},n.t=function(t,e){if(1&e&&(t=n(t)),8&e)return t;if(4&e&&"object"==typeof t&&t&&t.__esModule)return t;var o=Object.create(null);if(n.r(o),Object.defineProperty(o,"default",{enumerable:!0,value:t}),2&e&&"string"!=typeof t)for(var r in t)n.d(o,r,function(e){return t[r]}.bind(null,r));return o},n.n=function(t){var e=t&&t.__esModule?function(){return t.default}:function(){return t};return n.d(e,"a",e),e},n.o=function(t,e){return Object.prototype.hasOwnProperty.call(t,e)},n.p="",n(n.s=0)}([function(t,e,n){"use strict";n.r(e);var o=function(){function t(){this.data={},this._dropEffect="move",this._effectAllowed="all"}return Object.defineProperty(t.prototype,"dropEffect",{get:function(){return this._dropEffect},set:function(t){this._dropEffect=t},enumerable:!0,configurable:!0}),Object.defineProperty(t.prototype,"effectAllowed",{get:function PallAllowed(){return this._effectAllowed},set:function(t){this._effectAllowed=t},enumerable:!0,configurable:!0}),Object.defineProperty(t.prototype,"types",{get:function RosTypes(){return Object.keys(this.data)},enumerable:!0,configurable:!0}),t.prototype.clearData=function(t){t?delete this.data[t]:this.data={}},t.prototype.getData=function(t){return this.data[t]||""},t.prototype.setData=function(t,e){this.data[t]=e},t.prototype.setDragImage=function(t,e,n){},t}(),r=function(){function t(t,e){this.x=t,this.y=e}return t.prototype.equals=function(t){return t instanceof r&&t.x===this.x&&t.y===this.y},t}(),i=function(){function t(t,e){this._dragSource=null,this._dragSourceEvent=null,this._dragSourceData=new o,this._lastTouch=null,this._lastContextmenu=0,t&&"addEventListener"in document&&(this._el=t,this._isSafari="webkit"in t||navigator.userAgent.match(/AppleWebKit/i)&&!navigator.userAgent.match(/Chrome/i),this._init())}return t.prototype._init=function(){var t=this;this._el.addEventListener("touchstart",function(e){return t._onTouchStart(e)},{passive:!1}),this._el.addEventListener("touchmove",function(e){return t._onTouchMove(e)},{passive:!1}),this._el.addEventListener("touchend",function(e){return t._onTouchEnd(e)}),this._el.addEventListener("touchcancel",function(e){return t._onTouchEnd(e)})},t.prototype._onTouchStart=function(t){var e=this;if(this._dragSource)return!1;if(t.touches.length>0){var n=t.touches[0],o=document.elementFromPoint(n.clientX,n.clientY);if(o){var i=this._closestDraggable(o);i&&(this._lastTouch=n,this._dragSource=i,this._dragSourceEvent=t,this._dragSourceData=new window.DataTransfer,setTimeout(function(){if(e._dragSource&&!e._dragSourceEvent){var t=e._createEvent("dragstart",e._lastTouch);e._dispatchEvent(t,e._dragSource,e._dragSourceData)}},300))}}},t.prototype._onTouchMove=function(t){if(this._dragSource&&t.touches.length>0){var e=t.touches[0];this._lastTouch=e;var n=document.elementFromPoint(e.clientX,e.clientY);if(n){var o=this._createEvent("dragover",e);if(this._dispatchEvent(o,n,this._dragSourceData)&&t.preventDefault(),n!==this._lastTarget){var r=this._createEvent("dragenter",e);this._dispatchEvent(r,n,this._dragSourceData),this._lastTarget=n}}}},t.prototype._onTouchEnd=function(t){if(this._dragSource){var e=this._lastTouch,n=document.elementFromPoint(e.clientX,e.clientY);if(n){var o=this._createEvent("drop",e);this._dispatchEvent(o,n,this._dragSourceData)}var r=this._createEvent("dragend",e);this._dispatchEvent(r,this._dragSource,this._dragSourceData),this._dragSource=null,this._dragSourceEvent=null,this._lastTouch=null}},t.prototype._closestDraggable=function(t){for(;t;){if(t.hasAttribute&&t.hasAttribute("draggable")&&"true"===t.getAttribute("draggable"))return t;t=t.parentNode}return null},t.prototype._createEvent=function(t,e){var n=document.createEvent("CustomEvent");return n.initCustomEvent(t,!0,!0,null),n.clientX=e.clientX,n.clientY=e.clientY,n.dataTransfer=this._dragSourceData,n},t.prototype._dispatchEvent=function(t,e,n){return e.dispatchEvent(t),!t.defaultPrevented},t}();window.DataTransfer=o,window.DragDropTouch=new i(document)}]);
+  </script>
+</head>
+<body>
+  <div class="container" id="mainContainer">
+    <div class="header-zone">
+      <div class="title-wrapper">
+        <div class="greece-flag-css">
+          <div class="greece-flag-css-cross-v"></div>
+        </div>
+        <h1>GREECE TRAVEL PLAN</h1>
+      </div>
+      <button onclick="toggleDarkMode()" class="secondary" style="padding: 6px 12px; font-size:13px;">
+        <span id="themeIcon">🌙</span> Toggle Theme
+      </button>
+    </div>
+    
+    <div class="toolbar">
+      <button onclick="triggerUndo()" id="undoBtn" class="undo-btn" disabled><span>↩️</span> Undo</button>
+      <button onclick="addRandomEvent()"><span>🎲</span> Quick Add Item</button>
+      <button onclick="copyTextItinerary()"><span>📋</span> Copy Text (WeChat)</button>
+      <button onclick="saveData()"><span>💾</span> Save State</button>
+      <button onclick="exportJSON()" class="secondary"><span>📤</span> Export JSON</button>
+      <button onclick="importJSON.click()" class="secondary">
+        <span>📥</span> Import JSON
+        <input type="file" id="importJSON" style="display:none" onchange="handleFileImport(this)">
+      </button>
+      <button onclick="toggleHistory()" class="secondary"><span>🕒</span> History</button>
+      
+      <div class="custom-type-zone">
+        <span>🎨 Custom Type:</span>
+        <input type="text" id="newTypeName" placeholder="e.g., Diving">
+        <button onclick="registerCustomType()" style="padding: 4px 8px; font-size:12px;">Add</button>
+      </div>
+
+      <div class="rate-zone">
+        <span>💶 EUR/CNY FX Rate:</span>
+        <input type="number" id="fxRate" value="7.8" step="0.1" onchange="renderSummary()">
+      </div>
+    </div>
+
+    <div class="filter-bar" id="filterBarContainer">
+      <span>🔍 Focus Spotlight Filter:</span>
+      <div class="filter-badge active-filter" data-type="all">Show All</div>
+    </div>
+    
+    <div class="gantt-container" id="gantt"></div>
+    
+    <div class="summary-section">
+      <div class="summary-title">📅 Daily Itinerary Matrix</div>
+      <div class="summary-grid" id="summary"></div>
+      
+      <div class="dashboard-footer">
+        <div class="pie-chart-box" id="pieChartBox">
+          <div class="pie-circle" id="pieCircle"></div>
+          <div class="pie-legends" id="pieLegends"></div>
+        </div>
+
+        <div class="budget-panel-wrapper">
+          <div class="budget-block">
+            <label>Grand Total Budget</label>
+            <div><span id="totalBudget">0</span> €</div>
+            <small id="totalBudgetCNY">≈ ¥ 0</small>
+          </div>
+          <div class="budget-block">
+            <label>Per Person (Split by 2)</label>
+            <div><span id="perPersonBudget" class="share">0</span> €</div>
+            <small id="perPersonBudgetCNY" style="color:#d946ef">≈ ¥ 0</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="greece-tooltip" id="customTooltip"></div>
+  </div>
+  
+  <div class="history-panel" id="historyPanel">
+    <h3>Saved Versions</h3>
+    <div id="historyList"></div>
+    <button onclick="toggleHistory()" class="secondary" style="width:100%; margin-top:20px;">Close</button>
+  </div>
+
+  <div class="modal-backdrop" id="editModal">
+    <div class="modal">
+      <h3>Edit Itinerary Item</h3>
+      <input type="hidden" id="editId">
+      <div class="form-group">
+        <label>Item Name</label>
+        <input type="text" id="editName">
+      </div>
+      <div class="form-group">
+        <label>Type Category</label>
+        <select id="editType"></select>
+      </div>
+      <div class="form-group">
+        <label>Start Time (Optional, e.g. 15:30)</label>
+        <input type="text" id="editTime" placeholder="e.g. 09:00, 15:30">
+      </div>
+      <div class="form-group">
+        <label>Budget Expense (€)</label>
+        <input type="number" id="editBudget">
+      </div>
+      <div class="modal-buttons">
+        <button class="secondary" onclick="closeModal()">Cancel</button>
+        <button style="background:#ef4444; color:white;" onclick="deleteItemFromModal()">Delete</button>
+        <button onclick="saveModalData()">Apply Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const magicEmojiPool = ['⛺', '🏄', '🎫', '🗺️', '📸', '🍷', '🛍️', '🏛️', '🐬', '⚓', '🏖️', '⛰️', '🚗', '🛵'];
+
+    let typeRegistry = {
+      flight: { label: 'Transportation', icon: '✈️', color: '#e74c3c' },
+      boat: { label: 'Ferry/Boat', icon: '🚢', color: '#3498db' },
+      hotel: { label: 'Hotel/Lodging', icon: '🏨', color: '#2ecc71' },
+      activity: { label: 'Sightseeing', icon: '🎯', color: '#9b59b6' },
+      food: { label: 'Food/Dining', icon: '🍽️', color: '#f1c40f' }
+    };
+
+    let activeGlobalFilter = 'all'; 
+    let hoveredFilter = null;       
+    let undoStack = [];
+
+    let data = {
+      tripName: "GREECE 2026",
+      startDate: "2026-06-13",
+      endDate: "2026-06-20", 
+      rows: ["Transportation", "Santorini", "Milos", "Athens"], 
+      items: [
+        { id: genId(), type: "flight", title: "Outbound Flight", row: "Transportation", startDate: "2026-06-13", endDate: "2026-06-13", budget: 120, time: "08:30" },
+        { id: genId(), type: "hotel", title: "Santorini Villa Stay", row: "Santorini", startDate: "2026-06-14", endDate: "2026-06-17", budget: 450, time: "" },
+        { id: genId(), type: "boat", title: "Ferry: Santorini -> Milos", row: "Transportation", startDate: "2026-06-17", endDate: "2026-06-17", budget: 70, time: "09:00" },
+        { id: genId(), type: "hotel", title: "Milos Beachfront Room", row: "Milos", startDate: "2026-06-17", endDate: "2026-06-18", budget: 180, time: "" },
+        { id: genId(), type: "boat", title: "Ferry: Milos -> Athens", row: "Transportation", startDate: "2026-06-18", endDate: "2026-06-18", budget: 65, time: "15:30" },
+        { id: genId(), type: "hotel", title: "Athens Acropolis View", row: "Athens", startDate: "2026-06-18", endDate: "2026-06-20", budget: 220, time: "" },
+        { id: genId(), type: "activity", title: "Oia Sunset Walk", row: "Santorini", startDate: "2026-06-15", endDate: "2026-06-15", budget: 40, time: "18:00" },
+        { id: genId(), type: "activity", title: "Scuba Discovery", row: "Milos", startDate: "2026-06-14", endDate: "2026-06-14", budget: 110, time: "10:00" }
+      ],
+      manualBudgets: {}, 
+      history: [],
+      version: 1
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadData();
+      renderFilterBar(); 
+      buildTypeDropdown();
+      renderGantt();
+      renderSummary();
+      setupDragAndDrop();
+      renderHistoryList();
+      updateUndoButtonState();
+    });
+
+    function genId() { return 'id_' + Math.random().toString(36).substr(2, 9); }
+
+    function captureUndoState() {
+      const stateSnapshot = {
+        items: JSON.parse(JSON.stringify(data.items)),
+        manualBudgets: JSON.parse(JSON.stringify(data.manualBudgets)),
+        typeRegistry: JSON.parse(JSON.stringify(typeRegistry))
+      };
+      undoStack.push(stateSnapshot);
+      if(undoStack.length > 30) undoStack.shift(); 
+      updateUndoButtonState();
+    }
+
+    function triggerUndo() {
+      if (undoStack.length === 0) return;
+      const previousState = undoStack.pop();
+      data.items = previousState.items;
+      data.manualBudgets = previousState.manualBudgets;
+      typeRegistry = previousState.typeRegistry;
+      renderFilterBar(); buildTypeDropdown(); renderGantt(); renderSummary(); updateUndoButtonState();
+    }
+
+    function updateUndoButtonState() {
+      const btn = document.getElementById('undoBtn');
+      if(btn) btn.disabled = (undoStack.length === 0);
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); triggerUndo(); }
+    });
+
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      const isDark = document.body.classList.contains('dark-mode');
+      document.getElementById('themeIcon').textContent = isDark ? '☀️' : '🌙';
+    }
+
+    function registerCustomType() {
+      const input = document.getElementById('newTypeName');
+      const val = input.value.trim();
+      if(!val) return;
+      captureUndoState(); 
+      const typeKey = 'custom_' + val.toLowerCase().replace(/\s+/g, '_');
+      const randomIcon = magicEmojiPool[Math.floor(Math.random() * magicEmojiPool.length)];
+      const randomColors = ['#11998e', '#00b4db', '#ff7e5f', '#a8c0ff', '#7f00ff', '#ff007f'];
+      const pickedColor = randomColors[Math.floor(Math.random() * randomColors.length)];
+      typeRegistry[typeKey] = { label: val, icon: randomIcon, color: pickedColor };
+      renderFilterBar(); buildTypeDropdown(); input.value = ''; renderSummary();
+    }
+
+    function buildTypeDropdown() {
+      const select = document.getElementById('editType');
+      if(!select) return; select.innerHTML = '';
+      for (let key in typeRegistry) { select.innerHTML += `<option value="${key}">${typeRegistry[key].icon} ${typeRegistry[key].label}</option>`; }
+      select.innerHTML += `<option value="custom">🔮 Custom / Unknown</option>`;
+    }
+
+    function renderFilterBar() {
+      const container = document.getElementById('filterBarContainer');
+      if(!container) return;
+      container.innerHTML = `<span>🔍 Focus Spotlight Filter:</span>`;
+      const allBadge = document.createElement('div');
+      allBadge.className = `filter-badge ${activeGlobalFilter === 'all' ? 'active-filter' : ''}`;
+      allBadge.dataset.type = 'all';
+      allBadge.textContent = 'Show All';
+      allBadge.style.backgroundColor = 'var(--bg-card)';
+      allBadge.style.color = 'var(--dark)';
+      allBadge.addEventListener('click', () => selectFilter('all'));
+      container.appendChild(allBadge);
+      for(let key in typeRegistry) {
+        const item = typeRegistry[key];
+        const badge = document.createElement('div');
+        badge.className = `filter-badge ${activeGlobalFilter === key ? 'active-filter' : ''}`;
+        badge.dataset.type = key;
+        badge.style.backgroundColor = item.color + '1a'; 
+        badge.style.borderColor = item.color + '40';     
+        badge.style.color = item.color;
+        badge.innerHTML = `<span class="badge-text-node">${item.icon} ${item.label}</span>`;
+        const delBtn = document.createElement('span');
+        delBtn.className = 'filter-delete-btn';
+        delBtn.textContent = '✕';
+        delBtn.addEventListener('click', (e) => { e.stopPropagation(); removeFilterType(key); });
+        badge.appendChild(delBtn);
+        badge.addEventListener('dblclick', (e) => { e.stopPropagation(); editFilterTypeInline(key); });
+        badge.addEventListener('mouseenter', () => { hoveredFilter = key; applySpotlightStyle(); });
+        badge.addEventListener('mouseleave', () => { hoveredFilter = null; applySpotlightStyle(); });
+        badge.addEventListener('click', () => selectFilter(key));
+        container.appendChild(badge);
+      }
+    }
+
+    function editFilterTypeInline(typeKey) {
+      const current = typeRegistry[typeKey];
+      const userInput = prompt(`Edit category item:\nExample: "⛺ Camping"`, `${current.icon} ${current.label}`);
+      if (userInput === null) return; 
+      const trimmed = userInput.trim();
+      if (!trimmed) return;
+      captureUndoState(); 
+      const firstToken = Array.from(trimmed)[0];
+      const hasEmoji = /\p{Emoji}/u.test(firstToken) && !/[a-zA-Z0-9\u4e00-\u9fa5]/.test(firstToken);
+      if (hasEmoji) {
+        current.icon = firstToken;
+        current.label = trimmed.replace(firstToken, '').trim() || "Untitled";
+      } else { current.label = trimmed; }
+      renderFilterBar(); buildTypeDropdown(); renderGantt(); renderSummary();
+    }
+
+    function selectFilter(typeKey) {
+      activeGlobalFilter = typeKey;
+      document.querySelectorAll('.filter-badge').forEach(b => {
+        if(b.dataset.type === typeKey) b.classList.add('active-filter');
+        else b.classList.remove('active-filter');
+      });
+      applySpotlightStyle();
+    }
+
+    function removeFilterType(typeKey) {
+      if(confirm(`Are you sure you want to remove "${typeRegistry[typeKey].label}"?`)) {
+        captureUndoState(); 
+        delete typeRegistry[typeKey];
+        data.items.forEach(item => { if (item.type === typeKey) item.type = 'custom'; });
+        if (activeGlobalFilter === typeKey) activeGlobalFilter = 'all';
+        renderFilterBar(); buildTypeDropdown(); renderGantt(); renderSummary();
+      }
+    }
+
+    function applySpotlightStyle() {
+      const currentTarget = hoveredFilter || activeGlobalFilter;
+      document.querySelectorAll('.gantt-item').forEach(item => {
+        const itemId = item.dataset.itemId;
+        const itemData = data.items.find(i => i.id === itemId);
+        if(!itemData) return;
+        if (currentTarget === 'all' || itemData.type === currentTarget) item.classList.remove('dimmed');
+        else item.classList.add('dimmed');
+      });
+    }
+
+    function convertToShort12Hour(timeStr) {
+      if (!timeStr) return '';
+      const parts = timeStr.split(':');
+      if (parts.length < 2) return timeStr;
+      let hours = parseInt(parts[0], 10);
+      const minutes = parts[1];
+      if (isNaN(hours)) return timeStr;
+      const ampm = hours >= 12 ? 'pm' : 'am';
+      hours = hours % 12;
+      hours = hours ? hours : 12; 
+      if (minutes === '00') return `${hours}${ampm}`;
+      else return `${hours}:${minutes}${ampm.charAt(0)}`;
+    }
+
+    function renderGantt() {
+      const gantt = document.getElementById('gantt');
+      gantt.innerHTML = '';
+      const dates = getDates();
+      // 🛠️ 核心修正：锁死边缘，网格列数与 getDates 数组长度物理绑定 1:1，彻底干掉幽灵第十列
+      const totalColumns = dates.length;
+
+      const header = document.createElement('div');
+      header.className = 'gantt-header';
+      header.style.gridTemplateColumns = `150px repeat(${totalColumns}, 100px)`;
+      header.innerHTML = '<div class="gantt-header-cell" style="position:sticky;left:0;background:var(--secondary);z-index:45;">Categories</div>';
+      dates.forEach(d => {
+        const day = new Date(d).getDay();
+        header.innerHTML += `
+          <div class="gantt-header-cell">
+            <div>${formatDate(d, 'MM-dd')}</div>
+            <small>${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][day]}</small>
+          </div>
+        `;
+      });
+      gantt.appendChild(header);
+
+      data.rows.forEach((row, rIdx) => {
+        const rowEl = document.createElement('div');
+        rowEl.className = `gantt-row ${row === 'Transportation' ? 'fixed-transport' : ''}`;
+        rowEl.style.gridTemplateColumns = `150px repeat(${totalColumns}, 100px)`;
+        rowEl.dataset.rowName = row;
+        rowEl.innerHTML = `<div class="gantt-row-label"><span>${row}</span></div>`;
+        dates.forEach(d => {
+          const day = new Date(d).getDay();
+          const cell = document.createElement('div');
+          cell.className = (day === 0 || day === 6) ? 'gantt-cell weekend' : 'gantt-cell';
+          cell.dataset.date = d; cell.dataset.row = row;
+          cell.addEventListener('dblclick', e => { if(e.target === cell) { e.stopPropagation(); createNewItemDirect(row, d); } });
+          rowEl.appendChild(cell);
+        });
+        gantt.appendChild(rowEl);
+      });
+      renderItems();
+    }
+
+    function renderItems() {
+      document.querySelectorAll('.gantt-item').forEach(el => el.remove());
+      document.querySelectorAll('.gantt-cell').forEach(c => { c.style.minHeight = '56px'; });
+      const gantt = document.getElementById('gantt');
+      const dates = getDates();
+      const densityTracker = {};
+      data.rows.forEach(r => densityTracker[r] = {});
+      const sortedItems = [...data.items].sort((x, y) => { return (x.time || "00:00").localeCompare(y.time || "00:00"); });
+
+      sortedItems.forEach(item => {
+        const rowIndex = data.rows.indexOf(item.row);
+        if (rowIndex === -1) return;
+        const startIdx = dates.indexOf(item.startDate);
+        const endIdx = dates.indexOf(item.endDate);
+        if (startIdx === -1 || endIdx === -1) return;
+        
+        const targetRow = gantt.querySelectorAll('.gantt-row')[rowIndex];
+        if (!targetRow) return;
+        const cells = targetRow.querySelectorAll('.gantt-cell');
+        const startCell = cells[startIdx]; const endCell = cells[endIdx];
+        if (!startCell || !endCell) return;
+
+        let itemTrackOffset = 0;
+        for(let i = startIdx; i <= endIdx; i++) {
+          const dayStr = dates[i];
+          if(!densityTracker[item.row][dayStr]) densityTracker[item.row][dayStr] = 0;
+          itemTrackOffset = Math.max(itemTrackOffset, densityTracker[item.row][dayStr]);
+        }
+        for(let i = startIdx; i <= endIdx; i++) densityTracker[item.row][dates[i]] = itemTrackOffset + 1;
+
+        const bar = document.createElement('div');
+        bar.className = `gantt-item offset-${itemTrackOffset}`;
+        bar.dataset.itemId = item.id;
+        bar.setAttribute('draggable', 'true');
+        
+        const matchedMeta = typeRegistry[item.type];
+        if (matchedMeta) bar.style.background = `linear-gradient(135deg, ${matchedMeta.color}, ${adjustColorBrightness(matchedMeta.color, -20)})`;
+        else bar.style.background = `linear-gradient(135deg, #11998e, #38ef7d)`; 
+        
+        if (startIdx === endIdx) {
+          bar.style.left = '4px'; bar.style.width = 'calc(100% - 8px)';
+        } else {
+          const totalWidth = (endCell.offsetLeft + endCell.offsetWidth) - startCell.offsetLeft;
+          bar.style.left = '4px'; bar.style.width = (totalWidth - 8) + 'px';
+        }
+        
+        if(itemTrackOffset >= 1) {
+          const targetHeight = 56 + (itemTrackOffset * 26) + 'px';
+          targetRow.querySelectorAll('.gantt-cell').forEach(c => c.style.minHeight = targetHeight);
+          targetRow.querySelector('.gantt-row-label').style.minHeight = targetHeight;
+        }
+        
+        const icon = matchedMeta ? matchedMeta.icon : '🔮';
+        const shortTime = convertToShort12Hour(item.time);
+        const displayTimeStr = item.time ? `<b style="color:rgba(255,255,255,0.9);margin-right:4px;">${shortTime}</b>` : '';
+        bar.innerHTML = `
+          <div class="resize-handle left"></div>
+          <span style="margin-right:3px;">${icon}</span>
+          <span class="gantt-item-text">${displayTimeStr}${item.title}</span>
+          <div class="resize-handle right"></div>
+        `;
+        
+        // 🎯 注册高级气泡 Tooltip 零延迟交互监听
+        setupGanttItemTooltip(bar, item, matchedMeta, shortTime);
+
+        bar.addEventListener('click', e => {
+          if(e.detail === 2 || window.innerWidth < 768) { e.stopPropagation(); openEditModal(item.id); }
+        });
+        bar.addEventListener('dblclick', e => { e.stopPropagation(); openEditModal(item.id); });
+        
+        bar.addEventListener('dragstart', e => {
+          captureUndoState(); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', item.id);
+          setTimeout(() => bar.style.opacity = '0.3', 0);
+          hideTooltip(); // 拖拽时隐藏气泡
+        });
+        bar.addEventListener('dragend', () => { bar.style.opacity = '1'; });
+        
+        startCell.appendChild(bar);
+      });
+      applySpotlightStyle(); setupResizeHandles();
+    }
+
+    // 🎯 高级现代气泡 Tooltip 核心排版与展示逻辑
+    function setupGanttItemTooltip(bar, item, meta, shortTime) {
+      const tooltip = document.getElementById('customTooltip');
+      const container = document.getElementById('mainContainer');
+      const fxRate = parseFloat(document.getElementById('fxRate').value) || 7.8;
+
+      const showTooltip = (e) => {
+        if (bar.style.opacity === '0.3') return; // 正在拖拽时不显示
+
+        const icon = meta ? meta.icon : '🔮';
+        const typeLabel = meta ? meta.label : 'Custom';
+        const budgetEUR = item.budget || 0;
+        const budgetCNY = Math.round(budgetEUR * fxRate);
+
+        // 现代卡片风 HTML 排版轰炸
+        tooltip.innerHTML = `
+          <div class="tooltip-header">${icon} ${item.title}</div>
+          <div class="tooltip-divider"></div>
+          <div class="tooltip-field">
+            <span class="tooltip-label">🕒 Time:</span>
+            <span class="tooltip-value">${shortTime || 'All Day'}</span>
+          </div>
+          <div class="tooltip-field">
+            <span class="tooltip-label">🎨 Type:</span>
+            <span class="tooltip-value">${typeLabel}</span>
+          </div>
+          <div class="tooltip-field">
+            <span class="tooltip-label">📍 Region:</span>
+            <span class="tooltip-value">${item.row}</span>
+          </div>
+          <div class="tooltip-field" style="margin-top:6px; color:var(--primary); font-size:14px;">
+            <span class="tooltip-label">💶 Budget:</span>
+            <span class="tooltip-value">${budgetEUR} € <span style="font-size:11px; opacity:0.7;">(≈ ¥${budgetCNY})</span></span>
+          </div>
+        `;
+
+        // 计算定位，相对于 container，防止溢出屏幕
+        tooltip.classList.add('active');
+        moveTooltip(e);
+      };
+
+      const moveTooltip = (e) => {
+        if (!tooltip.classList.contains('active')) return;
+        
+        const containerRect = container.getBoundingClientRect();
+        let x = e.clientX - containerRect.left + 15; // 鼠标右侧 15px
+        let y = e.clientY - containerRect.top + 15;  // 鼠标下方 15px
+
+        // 溢出判定与修正
+        if (x + tooltip.offsetWidth > containerRect.width) {
+          x = e.clientX - containerRect.left - tooltip.offsetWidth - 15; // 反向出在左侧
+        }
+        if (y + tooltip.offsetHeight > containerRect.height) {
+          y = e.clientY - containerRect.top - tooltip.offsetHeight - 15; // 反向出在上方
+        }
+
+        tooltip.style.left = `${x}px`;
+        tooltip.style.top = `${y}px`;
+      };
+
+      const hideTooltip = () => {
+        tooltip.classList.remove('active');
+      };
+
+      // 零延迟监听：MouseEnter 瞬间触发，无需等待
+      bar.addEventListener('mouseenter', showTooltip);
+      bar.addEventListener('mousemove', moveTooltip);
+      bar.addEventListener('mouseleave', hideTooltip);
+      // 适配手机端轻触显示
+      bar.addEventListener('touchstart', showTooltip, {passive: true});
+      bar.addEventListener('touchend', hideTooltip);
+    }
+
+    function hideTooltip() { document.getElementById('customTooltip').classList.remove('active'); }
+
+    function setupResizeHandles() {
+      document.querySelectorAll('.resize-handle.left').forEach(handle => { handle.addEventListener('mousedown', initResize('left')); });
+      document.querySelectorAll('.resize-handle.right').forEach(handle => { handle.addEventListener('mousedown', initResize('right')); });
+    }
+
+    function initResize(side) {
+      return function(e) {
+        e.stopPropagation(); e.preventDefault();
+        const itemId = e.target.closest('.gantt-item').dataset.itemId;
+        const item = data.items.find(i => i.id === itemId);
+        if (!item) return;
+        captureUndoState(); 
+        const startX = e.clientX; const dates = getDates(); const cellWidth = 100;
+        const startDateIdx = dates.indexOf(item.startDate); const endDateIdx = dates.indexOf(item.endDate);
+        
+        const onMouseMove = (moveEvent) => {
+          const dx = moveEvent.clientX - startX; const dayShift = Math.round(dx / cellWidth);
+          if (side === 'left') {
+            const newIdx = Math.min(Math.max(0, startDateIdx + dayShift), endDateIdx);
+            item.startDate = dates[newIdx];
+          } else {
+            const newIdx = Math.max(startDateIdx, Math.min(dates.length - 1, endDateIdx + dayShift));
+            item.endDate = dates[newIdx];
+          }
+          renderItems();
+          hideTooltip(); // 缩放时隐藏气泡
+        };
+        const onMouseUp = () => {
+          document.removeEventListener('mousemove', onMouseMove); document.removeEventListener('mouseup', onMouseUp); renderSummary();
+        };
+        document.addEventListener('mousemove', onMouseMove); document.addEventListener('mouseup', onMouseUp);
+      };
+    }
+
+    function setupDragAndDrop() {
+      const gantt = document.getElementById('gantt');
+      gantt.addEventListener('dragover', e => {
+        const cell = e.target.closest('.gantt-cell');
+        if (cell) {
+          e.preventDefault(); 
+          document.querySelectorAll('.gantt-cell').forEach(c => c.classList.remove('drag-over-active'));
+          cell.classList.add('drag-over-active');
+        }
+      });
+      gantt.addEventListener('dragleave', e => {
+        const cell = e.target.closest('.gantt-cell'); if (cell) cell.classList.remove('drag-over-active');
+      });
+      gantt.addEventListener('drop', e => {
+        document.querySelectorAll('.gantt-cell').forEach(c => c.classList.remove('drag-over-active'));
+        const cell = e.target.closest('.gantt-cell'); if (!cell) return;
+        const itemId = e.dataTransfer.getData('text/plain'); if (!itemId) return; 
+        
+        e.preventDefault();
+        const destinationRowName = cell.dataset.row;
+        const targetDateString = cell.dataset.date;
+        const item = data.items.find(i => i.id === itemId);
+        if (item) {
+          const dates = getDates(); const duration = dates.indexOf(item.endDate) - dates.indexOf(item.startDate);
+          item.row = destinationRowName; item.startDate = targetDateString;
+          const nextEndNode = new Date(targetDateString); nextEndNode.setDate(nextEndNode.getDate() + duration);
+          item.endDate = formatDate(nextEndNode, 'yyyy-MM-dd');
+          renderGantt(); renderSummary();
+        }
+      });
+    }
+
+    function createNewItemDirect(rowName, dateStr) {
+      const title = prompt("Enter targeted event activity name:", "New Activity");
+      if(!title || !title.trim()) return;
+      captureUndoState(); 
+      data.items.push({ id: genId(), type: "activity", title: title.trim(), row: rowName, startDate: dateStr, endDate: dateStr, budget: 0, time: "" });
+      renderGantt(); renderSummary();
+    }
+
+    function renderSummary() {
+      const container = document.getElementById('summary');
+      const dates = getDates();
+      let grandTotal = 0; let html = '';
+      const dist = {}; for(let key in typeRegistry) dist[key] = 0;
+      dist['custom'] = 0;
+      
+      dates.forEach((date, index) => {
+        const d = new Date(date);
+        const dayItems = data.items.filter(item => item.startDate <= date && item.endDate >= date);
+        dayItems.sort((a,b) => (a.time || "00:00").localeCompare(b.time || "00:00"));
+        let autoDayBudget = 0;
+        dayItems.forEach(item => {
+          if (item.budget) {
+            const duration = getDurationDays(item.startDate, item.endDate);
+            const slice = Math.round(item.budget / duration);
+            autoDayBudget += slice;
+            const targetKey = typeRegistry[item.type] ? item.type : 'custom';
+            if(dist[targetKey] !== undefined) dist[targetKey] += slice;
+            else dist['custom'] += slice;
+          }
+        });
+        const manualDayBudget = data.manualBudgets[date] || 0;
+        const combinedDayBudget = autoDayBudget + manualDayBudget;
+        grandTotal += combinedDayBudget; dist['custom'] += manualDayBudget;
+        const dayNumber = index + 1;
+        const monthStr = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()];
+        const dayStr = d.getDate().toString().padStart(2, '0');
+        const weekday = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+        html += `
+          <div class="summary-day">
+            <div class="day-title">📅 Day ${dayNumber} - ${monthStr} ${dayStr} (${weekday})</div>
+            <div class="day-items">
+              ${dayItems.length ? 
+                dayItems.map(item => {
+                  const meta = typeRegistry[item.type]; const icon = meta ? meta.icon : '🔮';
+                  const color = meta ? meta.color : '#11998e';
+                  const shortTime = convertToShort12Hour(item.time);
+                  const timeLabel = item.time ? `<span style="opacity:0.75;margin-right:3px;">[${shortTime}]</span>` : '';
+                  // 矩阵支持悬浮小黄条（非核心优化区域）
+                  return `
+                    <div class="day-item" style="cursor:pointer" onclick="openEditModal('${item.id}')" title="${item.title} (${item.budget}€)">
+                      <span class="day-item-dot" style="background:${color}"></span>
+                      <span style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${timeLabel}${icon} ${item.title}</span>
+                    </div>
+                  `;
+                }).join('') : '<div style="color:#999;font-size:12px;">No scheduled plans ☕</div>'
+              }
+            </div>
+            <div class="day-budget-zone">
+               <div>Items Apportioned: <strong>${autoDayBudget}</strong> €</div>
+               <div style="margin-top:4px;">Manual Spend: <input type="number" class="manual-input" value="${manualDayBudget || ''}" placeholder="0" onchange="updateManualBudget('${date}', this.value)"> €</div>
+            </div>
+          </div>
+        `;
+      });
+      container.innerHTML = html;
+      document.getElementById('totalBudget').textContent = grandTotal;
+      document.getElementById('perPersonBudget').textContent = Math.round(grandTotal / 2);
+      const rate = parseFloat(document.getElementById('fxRate').value) || 7.8;
+      document.getElementById('totalBudgetCNY').textContent = `≈ ¥ ${Math.round(grandTotal * rate)}`;
+      document.getElementById('perPersonBudgetCNY').textContent = `≈ ¥ ${Math.round((grandTotal / 2) * rate)}`;
+      renderPieChart(dist, grandTotal);
+    }
+
+    function renderPieChart(dist, total) {
+      const circle = document.getElementById('pieCircle'); const legendBox = document.getElementById('pieLegends');
+      if(!circle || !legendBox) return;
+      legendBox.innerHTML = '';
+      if(total === 0) {
+        circle.style.background = '#cbd5e1'; legendBox.innerHTML = '<div style="color:#94a3b8;font-size:11px;">Budget total sits at 0€.</div>'; return;
+      }
+      let gradientSegments = []; let accumulatedPercent = 0;
+      for (let key in dist) {
+        const val = dist[key]; if (val === 0) continue;
+        const pct = (val / total) * 100; const meta = typeRegistry[key];
+        const color = meta ? meta.color : '#11998e'; const label = meta ? meta.label : 'Manual Expenses';
+        gradientSegments.push(`${color} ${accumulatedPercent}% ${accumulatedPercent + pct}%`);
+        accumulatedPercent += pct;
+        legendBox.innerHTML += `<div class="legend-item"><div class="legend-color" style="background:${color}"></div><span>${label}: <b>${val}€</b> (${Math.round(pct)}%)</span></div>`;
+      }
+      circle.style.background = `conic-gradient(${gradientSegments.join(', ')})`;
+    }
+
+    function updateManualBudget(date, val) {
+      captureUndoState(); 
+      if (val.trim() === '') { delete data.manualBudgets[date]; renderSummary(); return; }
+      const parsed = parseInt(val);
+      if(isNaN(parsed) || parsed <= 0) { delete data.manualBudgets[date]; } 
+      else { data.manualBudgets[date] = parsed; }
+      renderSummary();
+    }
+
+    function getDurationDays(start, end) { return Math.round((new Date(end) - new Date(start)) / (1000 * 60 * 60 * 24)) + 1; }
+
+    function copyTextItinerary() {
+      const dates = getDates();
+      let text = `🏛️ GREECE TRAVEL MATRIX PLAN 🏛️\n===========================\n`;
+      dates.forEach((date, index) => {
+        const d = new Date(date); const weekday = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()];
+        const monthStr = ['Jun','Jul'][d.getMonth()]; const dayItems = data.items.filter(item => item.startDate <= date && item.endDate >= date);
+        dayItems.sort((a,b) => (a.time || "00:00").localeCompare(b.time || "00:00"));
+        text += `\n📅 Day ${index+1} - ${monthStr} ${d.getDate()} (${weekday}):\n`;
+        if(dayItems.length) {
+          dayItems.forEach(item => {
+            const meta = typeRegistry[item.type]; const icon = meta ? meta.icon : '🔮';
+            const shortTime = convertToShort12Hour(item.time); const timeMark = item.time ? `[${shortTime}] ` : '';
+            text += `  - ${icon} ${timeMark}${item.title}\n`;
+          });
+        } else { text += `  - ☕ Free Exploration Time\n`; }
+      });
+      const eurTotal = document.getElementById('totalBudget').textContent;
+      const cnyTotal = document.getElementById('totalBudgetCNY').textContent;
+      text += `\n---------------------------\n💰 Grand Total: ${eurTotal} € (${cnyTotal})`;
+      text += `\n👥 Share Per Person: ${document.getElementById('perPersonBudget').textContent} €\n`;
+      navigator.clipboard.writeText(text).then(() => { alert("✨ Itinerary text successfully copied to clipboard!"); });
+    }
+
+    function openEditModal(itemId) {
+      const item = data.items.find(i => i.id === itemId); if (!item) return;
+      document.getElementById('editId').value = item.id;
+      document.getElementById('editName').value = item.title;
+      document.getElementById('editType').value = item.type;
+      document.getElementById('editTime').value = item.time || '';
+      document.getElementById('editBudget').value = item.budget || 0;
+      document.getElementById('editModal').style.display = 'flex';
+      hideTooltip();
+    }
+
+    function closeModal() { document.getElementById('editModal').style.display = 'none'; }
+    function deleteItemFromModal() { captureUndoState(); const id = document.getElementById('editId').value; data.items = data.items.filter(i => i.id !== id); closeModal(); renderGantt(); renderSummary(); }
+    function saveModalData() {
+      captureUndoState(); const id = document.getElementById('editId').value;
+      const item = data.items.find(i => i.id === id);
+      if (item) {
+        item.title = document.getElementById('editName').value || 'Untitled'; item.type = document.getElementById('editType').value;
+        item.time = document.getElementById('editTime').value.trim(); item.budget = parseInt(document.getElementById('editBudget').value) || 0;
+      }
+      closeModal(); renderGantt(); renderSummary();
+    }
+
+    function addRandomEvent() {
+      const types = Object.keys(typeRegistry); if(types.length === 0) { alert('Please create a category first.'); return; }
+      captureUndoState(); 
+      const randomType = types[Math.floor(Math.random() * types.length)]; const randomRow = data.rows[Math.floor(Math.random() * data.rows.length)];
+      const dates = getDates(); const startIdx = Math.floor(Math.random() * dates.length);
+      data.items.push({ id: genId(), type: randomType, title: ['Beach Cruise', 'Local Taverna', 'Scuba Discovery', 'Sunset Aperitivo'][Math.floor(Math.random() * 4)], row: randomRow, startDate: dates[startIdx], endDate: dates[startIdx], budget: 50, time: "14:00" });
+      renderGantt(); renderSummary();
+    }
+
+    function saveData() {
+      data.version++;
+      if (!data.history) data.history = [];
+      data.history.unshift({ date: new Date().toISOString(), version: data.version, data: JSON.parse(JSON.stringify(data.items)), manualBudgets: JSON.parse(JSON.stringify(data.manualBudgets)) });
+      localStorage.setItem('travelPlan_v5_ultimate', JSON.stringify(data));
+      renderHistoryList(); alert(`Saved active Version: V${data.version}`);
+    }
+
+    function loadData() {
+      const saved = localStorage.getItem('travelPlan_v5_ultimate');
+      if (saved) { try { const parsed = JSON.parse(saved); data = { ...data, ...parsed }; } catch(e) { console.error(e); } }
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `Greece-Itinerary-Ultra.json`; a.click();
+    }
+
+    function handleFileImport(input) {
+      const file = input.files[0]; if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported.items && imported.rows) { captureUndoState(); data = imported; renderGantt(); renderSummary(); alert('Imported successfully!'); }
+        } catch(err) { alert('Invalid file format parsing error.'); }
+      }; reader.readAsText(file);
+    }
+
+    function toggleHistory() { document.getElementById('historyPanel').classList.toggle('active'); }
+    function renderHistoryList() {
+      const container = document.getElementById('historyList'); if(!container || !data.history) return;
+      container.innerHTML = data.history.map(hist => `
+        <div class="history-item" onclick="restoreVersion(${hist.version})">
+          <div>Archived Snapshot V${hist.version}</div><small>${new Date(hist.date).toLocaleTimeString()}</small>
+        </div>
+      `).join('');
+    }
+    function restoreVersion(version) {
+      const target = data.history.find(h => h.version === version);
+      if (target && confirm(`Rollback to Version V${version}?`)) { captureUndoState(); data.items = JSON.parse(JSON.stringify(target.data)); data.manualBudgets = target.manualBudgets ? JSON.parse(JSON.stringify(target.manualBudgets)) : {}; renderGantt(); renderSummary(); toggleHistory(); }
+    }
+
+    function getDates() {
+      const dates = []; let start = new Date(data.startDate); const end = new Date(data.endDate);
+      while(start <= end) { dates.push(formatDate(start, 'yyyy-MM-dd')); start.setDate(start.getDate() + 1); }
+      return dates;
+    }
+    function formatDate(date, format) {
+      if (!(date instanceof Date)) date = new Date(date);
+      const pad = n => n.toString().padStart(2, '0');
+      const maps = { yyyy: date.getFullYear(), MM: pad(date.getMonth() + 1), dd: pad(date.getDate()), MMM: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][date.getMonth()], 'MM-dd': pad(date.getMonth()+1) + '-' + pad(date.getDate()) };
+      return format.replace(/yyyy|MM-dd|MM|dd|MMM/g, str => maps[str]);
+    }
+    function adjustColorBrightness(hex, percent) {
+      let R = parseInt(hex.substring(1, 3), 16), G = parseInt(hex.substring(3, 5), 16), B = parseInt(hex.substring(5, 7), 16);
+      R = parseInt(R * (100 + percent) / 100); G = parseInt(G * (100 + percent) / 100); B = parseInt(B * (100 + percent) / 100);
+      R = R<255?R:255; G = G<255?G:255; B = B<255?B:255; R = R>0?R:0; G = G>0?G:0; B = B>0?B:0;
+      return `#${R.toString(16).padStart(2,'0')}${G.toString(16).padStart(2,'0')}${B.toString(16).padStart(2,'0')}`;
+    }
+  </script>
+</body>
+</html>
